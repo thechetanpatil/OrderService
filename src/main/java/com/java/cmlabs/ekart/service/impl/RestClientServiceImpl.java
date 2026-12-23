@@ -1,6 +1,7 @@
 package com.java.cmlabs.ekart.service.impl;
 
 import com.java.cmlabs.ekart.dto.ProductStockDto;
+import com.java.cmlabs.ekart.dto.request.UpdateProductStockRequest;
 import com.java.cmlabs.ekart.service.RestClientService;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -22,5 +23,14 @@ public class RestClientServiceImpl implements RestClientService {
                 .body(ProductStockDto.class);
 
         return dto;
+    }
+
+    @Override
+    public void inventoryStockUpdate(UpdateProductStockRequest request) {
+        ProductStockDto dto =  restClient.patch()
+                .uri("/updateInventoryStock")
+                .body(request)
+                .retrieve()
+                .body(ProductStockDto.class);
     }
 }
