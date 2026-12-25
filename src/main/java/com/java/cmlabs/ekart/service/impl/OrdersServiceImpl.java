@@ -2,6 +2,7 @@ package com.java.cmlabs.ekart.service.impl;
 
 import com.java.cmlabs.ekart.dto.ProductStockDto;
 import com.java.cmlabs.ekart.dto.request.PlaceOrderRequest;
+import com.java.cmlabs.ekart.dto.request.UpdateProductStockRequest;
 import com.java.cmlabs.ekart.dto.response.PlacedOrderResponse;
 import com.java.cmlabs.ekart.entity.OrderItems;
 import com.java.cmlabs.ekart.entity.Orders;
@@ -76,7 +77,16 @@ public class OrdersServiceImpl implements OrdersService {
                 .quantity(placeOrderRequest.quantity())
                 .lineTotal(savedOrder.getTotalAmount())
                 .build();
-        orderItemsRepository.save(orderItems);
+        OrderItems savedOrderItems = orderItemsRepository.save(orderItems);
+
+        UpdateProductStockRequest stockUpdateRequest = new UpdateProductStockRequest(
+                savedOrderItems.getProductId(),
+                placeOrderRequest.quantity(),
+                "remove"
+        );
+
+        //updating stock in inventory
+        restClientService.inventoryStockUpdate(stockUpdateRequest);
 
         PlacedOrderResponse response = new PlacedOrderResponse(
                 placeOrderRequest.userId(),

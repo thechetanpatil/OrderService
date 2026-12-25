@@ -1,5 +1,5 @@
 server:
-  port: 8092
+  port: 8081
 
 spring:
   application:
@@ -32,6 +32,6 @@ spring:
 ekart:
   clients:
     inventory:
-      base-url: ${INVENTORY_SERVICE_URL:http://localhost:8091/inventoryService/api}
+      base-url: ${INVENTORY_SERVICE_URL:http://inventory-service:8081/inventoryService/api}
       connect-timeout: 2s
       read-timeout: 3s
